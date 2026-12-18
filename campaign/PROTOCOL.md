@@ -110,7 +110,13 @@ t_job ∈ {0, 0.3, 1, 3, 10, 20} s.
 
 ## 8. Deviations (added after the runs)
 
-There was one. Section 5 takes the metered QPU time of a job from `job.usage()`, called when
+There were two.
+
+1. The header and Section 6 name the Open Plan. NB19 and NB20 ran on the Flex Plan, with QPU
+   time awarded by the IBM Quantum research credits program. The device, the job mode and all
+   settings were as specified.
+
+2. Section 5 takes the metered QPU time of a job from `job.usage()`, called when
 the job finishes. For 106 of the 330 jobs of NB19 that call returned zero, because it was
 made before the runtime had posted the charge. The ledger flags these jobs (`usage_ok =
 false`) and stores the model prediction for them. The charge itself is present for every job
