@@ -1,8 +1,8 @@
-# Batched pattern search for QAOA parameter optimization on
-cloud-accessed quantum hardware
+# Batched optimizers for QAOA on remote quantum computers
 
-Data, notebooks and analysis for *"Batched pattern search for QAOA parameter optimization on
-cloud-accessed quantum hardware"* (M. Faryad).
+Data, notebooks and analysis for *"Batched optimizers for QAOA on remote quantum computers"* (M. Faryad). An earlier version of the
+paper was titled "Batched pattern search for QAOA parameter optimization on cloud-accessed
+quantum hardware".
 
 Everything here reproduces the paper end to end: run the notebooks to regenerate the data, or
 run the analysis scripts on the released data to regenerate every figure, table and number in
@@ -141,10 +141,9 @@ Data (`data/`) and figures: CC-BY-4.0.
 ```bibtex
 @misc{faryad2026jobs,
   author = {Faryad, Muhammad},
-  title  = {Batched pattern search for QAOA parameter optimization on
-cloud-accessed quantum hardware},
+  title  = {Batched optimizers for QAOA on remote quantum computers},
   year   = {2026},
-  eprint = {[2609.13669]},
+  eprint = {2609.13669},
   archivePrefix = {arXiv}
 }
 ```

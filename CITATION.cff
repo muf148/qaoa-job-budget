@@ -1,7 +1,6 @@
 cff-version: 1.2.0
 title: >-
-  Counting jobs, not shots: batched pattern search for the quantum
-  approximate optimization algorithm on cloud-accessed hardware
+  Batched optimizers for QAOA on remote quantum computers
 message: If you use this software or data, please cite the paper.
 type: software
 authors:
@@ -10,8 +9,7 @@ authors:
     email: muhammad.faryad@lums.edu.pk
     affiliation: >-
       Department of Physics, Lahore University of Management Sciences (LUMS)
-    orcid: 'https://orcid.org/PUT-YOUR-ORCID-HERE'
-repository-code: 'https://github.com/PUT-YOUR-USERNAME/qaoa-job-budget'
+repository-code: 'https://github.com/muf148/qaoa-job-budget'
 license: MIT
 keywords:
   - quantum computing
@@ -22,8 +20,7 @@ keywords:
 preferred-citation:
   type: article
   title: >-
-    Counting jobs, not shots: batched pattern search for the quantum
-    approximate optimization algorithm on cloud-accessed hardware
+    Batched optimizers for QAOA on remote quantum computers
   authors:
     - given-names: Muhammad
       family-names: Faryad
@@ -31,4 +28,4 @@ preferred-citation:
   journal: arXiv preprint
   identifiers:
     - type: other
-      value: 'arXiv:PUT-ARXIV-ID-HERE'
+      value: 'arXiv:2609.13669'
