@@ -1,0 +1,10 @@
+# NB19, NB20, analyze_campaign.py, simulations and figures
+# Tested with Python 3.13 and exactly these versions (dry runs + simulations, 17 Dec 2026).
+# Install:  pip install -r requirements.txt
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+qiskit==2.6.3
+qiskit-ibm-runtime==0.52.1
+cma==4.6.0            # only for the simulation study (CMA-ES arm)
+ipykernel             # to run the notebooks in VS Code / Jupyter

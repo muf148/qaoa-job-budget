@@ -41,6 +41,7 @@ the device's optimal circuit depth at $p = 2$–$3$; and the replicate study abo
 ```
 notebooks/    one self-contained notebook per instance size, plus two follow-ups
 data/         the JSON each notebook wrote, including every IBM job id
+campaign/     second study: checkpoint campaign, depth test and simulations (self-contained)
 paper/        LaTeX source, figures, and the scripts that generate them
 ```
 
@@ -87,6 +88,24 @@ two follow-up runs, in the same format.
 
 Because the raw counts are included, every quantity in the paper can be recomputed from these
 files alone — including ones we did not report, such as CVaR at a different $\alpha$.
+
+### `campaign/`
+
+A second, self-contained study, kept apart from the first. Its design was fixed in
+`campaign/PROTOCOL.md` before any of its hardware jobs ran.
+
+* **Checkpoint campaign** (`NB19`): four arms at $n = 8$, $p = 3$ — the batched pattern
+  search, a batched SPSA, COBYLA, and COBYLA with 1/14 of the shots per evaluation — from six
+  interleaved starts, with the point each arm would return re-measured at fixed checkpoints
+  in a separate read-out job. 330 jobs, 1800 s of metered QPU time.
+* **Depth test** (`NB20`): the batched search run on the device at $n = 12$ for
+  $p = 2, 3, 5$, with the classically optimal parameters re-measured in the same read-out
+  job. 13 jobs, 387 s.
+* **Simulation study**: other batched rules (CMA-ES, finite-difference gradient, random
+  directions), serial pattern search, ablations of the search's features, and quality
+  against synthetic wall time.
+
+See `campaign/README.md` for the files and the results in brief.
 
 ### `paper/`
 
