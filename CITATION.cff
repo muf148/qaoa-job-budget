@@ -9,6 +9,7 @@ authors:
     email: muhammad.faryad@lums.edu.pk
     affiliation: >-
       Department of Physics, Lahore University of Management Sciences (LUMS)
+    orcid: 'https://orcid.org/0000-0003-1542-831X'
 repository-code: 'https://github.com/muf148/qaoa-job-budget'
 license: MIT
 keywords:

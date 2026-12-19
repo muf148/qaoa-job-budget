@@ -113,7 +113,7 @@ t_job ∈ {0, 0.3, 1, 3, 10, 20} s.
 There were two.
 
 1. The header and Section 6 name the Open Plan. NB19 and NB20 ran on the Flex Plan, with QPU
-   time awarded by the IBM Quantum research credits program. The device, the job mode and all
+   time awarded by the IBM Quantum Credits Program. The device, the job mode and all
    settings were as specified.
 
 2. Section 5 takes the metered QPU time of a job from `job.usage()`, called when
