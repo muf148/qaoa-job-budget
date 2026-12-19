@@ -11,6 +11,10 @@ authors:
       Department of Physics, Lahore University of Management Sciences (LUMS)
     orcid: 'https://orcid.org/0000-0003-1542-831X'
 repository-code: 'https://github.com/muf148/qaoa-job-budget'
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25403849
+    description: Zenodo archive of release v2.0.0
 license: MIT
 keywords:
   - quantum computing

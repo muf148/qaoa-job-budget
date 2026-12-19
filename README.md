@@ -1,5 +1,7 @@
 # Batched optimizers for QAOA on remote quantum computers
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25403849.svg)](https://doi.org/10.5281/zenodo.25403849)
+
 Data, notebooks and analysis for *"Batched optimizers for QAOA on remote quantum computers"*
 (M. Faryad, arXiv:2609.13669). The first arXiv version of the paper carried the title "Batched
 pattern search for QAOA parameter optimization on cloud-accessed quantum hardware".
