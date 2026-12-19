@@ -337,7 +337,7 @@ def fig_cost():
                     mec=st["color"], mew=0.8, label=f"$n={n}$", zorder=3)
     o = np.argsort(shots)
     a1.plot(shots[o] / 1e3, qmod[o], "-", color=BLACK, lw=1.6, zorder=4,
-            label="estimated QPU time")
+            label="estimated metered time")
     a1.axhline(wall.min(), color=BLACK, ls="--", lw=1.0, zorder=5,
                label=f"fastest round trip, {wall.min():.1f} s")
     a1.set_yscale("log")

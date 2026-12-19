@@ -77,7 +77,7 @@ def fig_campaign():
         a1.errorbar(x * (1 + off * 0.5), m, yerr=se, color=col, ls=ls, marker=mk, ms=4, mec=col, mew=1.0,
                     lw=1.6 if ls == "-" else 1.3, elinewidth=0.9, capsize=1.5, label=lab)
     a1.axhline(R_T, color=BLACK, ls=":", lw=1.0)
-    a1.text(0.93, R_T + 0.003, r"$r^\star$", fontsize=8, ha="left", va="bottom")
+    a1.text(1.015, R_T, r"$r^\star$", fontsize=8, ha="left", va="center", transform=a1.get_yaxis_transform())
     a1.axhline(start.mean(), color=BLACK, ls="-.", lw=0.8)
     a1.text(11.5, start.mean() - 0.004, "start points", fontsize=6.8, ha="right", va="top")
     a1.set_xscale("log"); a1.set_xticks(CP); a1.set_xticklabels([str(c) for c in CP]); a1.minorticks_off()

@@ -47,7 +47,7 @@ def fig_concept():
                                        hatch="////" if (title == "batched SPSA" and i % 2) else None))
         ax.set_xlim(-0.03, 1.03); ax.set_ylim(-0.05, 1.05); ax.axis("off")
         ax.set_title(f"{title}\n{sub} shots", fontsize=8, color=BLACK)
-    fig.text(0.5, -0.04, "each box is one job (one PUB); box area = 14 336 shots", ha="center",
+    fig.text(0.5, -0.04, "each box is one job; box area = 14 336 shots", ha="center",
              fontsize=8)
     fig.tight_layout(w_pad=1.2)
     mf.save(fig, "fig_concept")
@@ -70,7 +70,7 @@ def fig_sim_batching():
             t_full = 3 + ts * d["job_shots"]; t_low = 3 + ts * d["sps"]
             xx = np.arange(1, D.shape[1] + 1) * t_low / t_full
             keep = xx <= J
-            a1.plot(xx[keep], D.mean(0)[keep], ls=ls, color=col, lw=1.3, label=lab + " (QPU-matched)")
+            a1.plot(xx[keep], D.mean(0)[keep], ls=ls, color=col, lw=1.3, label=lab + " (equal metered time)")
             continue
         m = D[:, :J].mean(0)
         se = D[:, :J].std(0, ddof=1) / np.sqrt(len(D))
@@ -79,11 +79,11 @@ def fig_sim_batching():
                 mec=col, mew=0.8)
         if nm in ("JBPS", "batched SPSA", "COBYLA"):
             a1.fill_between(x, m - 2 * se, m + 2 * se, color=col, alpha=0.15, lw=0)
-    a1.set_xlabel("jobs (low-shot arm: QPU-equivalent jobs)")
+    a1.set_xlabel("jobs (low-shot arm: jobs of equal metered time)")
     a1.set_ylabel("expected device ratio $r$")
     a1.set_xticks([1, 2, 4, 6, 8, 10, 12]); a1.grid()
     a1.legend(frameon=False, fontsize=6.6, loc="upper center", ncol=3, bbox_to_anchor=(0.5, -0.22))
-    a1.set_title("(a) $n=8$, $p=3$, 200 starts, surrogate of ibm_fez", fontsize=8, loc="left")
+    a1.set_title("(a) $n=8$, $p=3$, 200 starts, noise model of ibm_fez", fontsize=8, loc="left")
 
     # (b) gain over COBYLA after 3 jobs, every arm and size
     files = [("sim_compare_n6_p2_J8_s512.json", 6), ("sim_compare_n8_p3_J20_s1024.json", 8),
@@ -91,7 +91,7 @@ def fig_sim_batching():
     arms = ["JBPS", "batched SPSA", "CMA-ES", "FD-gradient Adam", "random batch",
             "JBPS no momentum", "JBPS tol 0", "JBPS tol 2", "serial PS", "COBYLA low-shot"]
     labels = ["JBPS", "batched SPSA", "CMA-ES", "FD grad. + Adam", "random batch",
-              "JBPS, no momentum", "JBPS, tolerance 0", "JBPS, tolerance 2×",
+              "JBPS, no momentum probe", "JBPS, tolerance factor 0", "JBPS, tolerance factor 2",
               "serial pattern search", "COBYLA, 1/14 shots"]
     markers = {6: "o", 8: "s", 10: "^", 12: "D"}
     for (f, n) in files:
@@ -143,7 +143,7 @@ def fig_walltime():
     axes[0].set_ylabel("expected device ratio $r$")
     axes[0].legend(frameon=False, fontsize=6.6, loc="lower right")
     # (c) speed-up in time-to-target against the per-job overhead
-    target = 0.765
+    target = 0.751
     def t_hit(nm, tjob):
         out = []
         for r in res:
@@ -162,7 +162,7 @@ def fig_walltime():
     axes[2].set_xlabel("per-job overhead $t_{\\rm job}$ / s"); axes[2].grid()
     axes[2].set_ylabel("speed-up vs. better COBYLA arm")
     axes[2].legend(frameon=False, fontsize=6.6, loc="lower right")
-    axes[2].set_title(f"(c) time to $r\\geq{target}$ (median)", fontsize=8, loc="left")
+    axes[2].set_title("(c) time to $r^\\star=0.751$ (median)", fontsize=8, loc="left")
     fig.tight_layout()
     mf.save(fig, "fig_walltime")
 
