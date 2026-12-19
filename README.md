@@ -1,48 +1,63 @@
 # Batched optimizers for QAOA on remote quantum computers
 
-Data, notebooks and analysis for *"Batched optimizers for QAOA on remote quantum computers"* (M. Faryad). An earlier version of the
-paper was titled "Batched pattern search for QAOA parameter optimization on cloud-accessed
-quantum hardware".
+Data, notebooks and analysis for *"Batched optimizers for QAOA on remote quantum computers"*
+(M. Faryad, arXiv:2609.13669). The first arXiv version of the paper carried the title "Batched
+pattern search for QAOA parameter optimization on cloud-accessed quantum hardware".
 
-Everything here reproduces the paper end to end: run the notebooks to regenerate the data, or
-run the analysis scripts on the released data to regenerate every figure, table and number in
-the manuscript.
+Everything here reproduces the paper: run the notebooks to regenerate the data, or run the
+analysis scripts on the released data to regenerate the figures and numbers.
 
 ---
 
 ## What the study does
 
-Four cardinality-constrained portfolio problems — choose $n/2$ of $n$ assets, for
-$n = 6, 8, 10, 12$ — solved on IBM's 156-qubit Heron r2 processor `ibm_fez`, with the
-**submitted job** as the unit of cost.
+Cardinality-constrained portfolio problems (choose $n/2$ of $n$ assets, $n = 6, 8, 10, 12$)
+are solved with QAOA on IBM's 156-qubit Heron r2 processor `ibm_fez`, with the **submitted
+job** as the unit of cost. A job pays a queueing and turnaround overhead that does not depend
+on how many circuits it carries, so an optimizer that can name a whole batch of trial points in
+advance can evaluate them in one job. Every instance is small enough to enumerate, so the exact
+optimum and the exact ranking of every feasible portfolio are known.
 
-Two optimisers run head to head under an identical budget of jobs *and* shots:
+The study has two stages on the same device, instances and circuits.
+
+**Stage 1, matched-budget runs (20 and 21 August 2026).** A job-batched pattern search (JBPS)
+against COBYLA, one run per size under the same budget of jobs *and* shots, a repeat from
+three further starts at $n = 8$, and a depth scan at classically optimal parameters.
 
 | arm | what one job buys |
 |---|---|
 | batched pattern search | $4p+2$ parameter vectors, $S_{\rm job}/(4p+2)$ shots each |
-| COBYLA (serial control) | 1 parameter vector, all $S_{\rm job}$ shots |
+| COBYLA (serial) | 1 parameter vector, all $S_{\rm job}$ shots |
 
-Every instance is small enough to enumerate exhaustively, so the exact optimum and the exact
-ranking of every feasible portfolio are known and no claim rests on a heuristic reference.
+**Stage 2, checkpoint campaign and depth test (18 December 2026).** Four arms at $n = 8$ from
+six interleaved starts (JBPS, a batched SPSA, COBYLA, and COBYLA with 1/14 of the shots per
+evaluation), with the point each arm would return re-measured in separate read-out jobs at
+fixed checkpoints; and JBPS run on the device at $n = 12$ for $p = 2, 3, 5$. The design, the
+target and the analysis were fixed in `campaign/PROTOCOL.md` before the first job of this
+stage; the target is computed from the depth scan of stage 1. A simulation study separates
+batching from the search rule.
 
-Headline result: the batched search reaches after **one** job a parameter quality that COBYLA
-needs 3, 4, 5 and 12 jobs to match, at $n = 6, 8, 10, 12$ respectively. Across four
-initialisations at $n = 8$, the batched arm reaches 95% of its final value in 1.5 jobs on
-average against 5.75 for COBYLA, with the ordering holding at every start.
+Results in brief:
 
-Two follow-up experiments: a 25-job depth scan at classically optimal parameters, which locates
-the device's optimal circuit depth at $p = 2$–$3$; and the replicate study above.
+* After one job JBPS holds parameters whose noiseless quality COBYLA needs 3, 4, 5 and 12 jobs
+  to match at $n = 6, 8, 10, 12$.
+* In independent read-outs the batched optimizers are ahead of COBYLA by 0.06 to 0.09 in
+  approximation ratio after each of the first three jobs. The gain is large for poor starts
+  and absent for starts that are already good.
+* The gain comes from batching, not from pattern search: five different batched rules agree
+  to within about 0.02 in simulation, and batched SPSA is slightly ahead of JBPS on the device.
+* Two or three QAOA layers give a better read-out than five at $n = 12$, also after
+  optimization on the device.
 
 ---
 
 ## Layout
 
 ```
-notebooks/    one self-contained notebook per instance size, plus two follow-ups
-data/         the JSON each notebook wrote, including every IBM job id
-campaign/     second study: checkpoint campaign, depth test and simulations (self-contained)
-paper/        LaTeX source, figures, and the scripts that generate them
+notebooks/    stage 1: one self-contained notebook per instance size, replicates, depth scan
+data/         stage 1: the JSON each notebook wrote, including every IBM job id
+campaign/     stage 2: protocol, notebooks, job data, analysis and the simulation study
+analysis/     scripts that redraw the figures of stage 1 and of the simulation study
 ```
 
 ### `notebooks/`
@@ -57,7 +72,7 @@ paper/        LaTeX source, figures, and the scripts that generate them
 | `NB18_depth_scan.ipynb` | depth $p = 1\ldots5$ at classically optimal parameters | 152 s |
 
 All six were executed on `ibm_fez`; the notebooks in this repository carry their output. Total
-across the study: 193 jobs, 1,617 s of metered QPU time.
+for stage 1: 193 jobs, 1,617 s of metered QPU time.
 
 Each notebook is standalone — no imports from this repository — and each has a `DRY_RUN`
 switch that runs the whole experiment against a calibrated noise surrogate in about a minute
@@ -84,15 +99,15 @@ that would exceed the cap.
 * `final` — the metrics table
 
 `qaoa_jobs_depth_scan_ibm_fez.json` and `qaoa_jobs_replicates_8assets_ibm_fez.json` hold the
-two follow-up runs, in the same format.
+replicates and the depth scan, in the same format.
 
 Because the raw counts are included, every quantity in the paper can be recomputed from these
 files alone — including ones we did not report, such as CVaR at a different $\alpha$.
 
 ### `campaign/`
 
-A second, self-contained study, kept apart from the first. Its design was fixed in
-`campaign/PROTOCOL.md` before any of its hardware jobs ran.
+The second stage of the study. Its design was fixed in `campaign/PROTOCOL.md` before any of
+its hardware jobs ran.
 
 * **Checkpoint campaign** (`NB19`): four arms at $n = 8$, $p = 3$ — the batched pattern
   search, a batched SPSA, COBYLA, and COBYLA with 1/14 of the shots per evaluation — from six
@@ -107,9 +122,11 @@ A second, self-contained study, kept apart from the first. Its design was fixed 
 
 See `campaign/README.md` for the files and the results in brief.
 
-### `paper/`
+### `analysis/`
 
-https://arxiv.org/pdf/2609.13669
+`make_figures.py` redraws the figures of stage 1 from `data/`, and
+`make_simulation_figures.py` those of the simulation study from `campaign/sim_results/`.
+The figure of stage 2 is drawn by `campaign/make_campaign_figure.py`.
 
 ---
 
@@ -117,19 +134,20 @@ https://arxiv.org/pdf/2609.13669
 
 ```bash
 pip install -r requirements.txt
-cd paper
-python3 make_figures.py      # regenerates figures/
-python3 make_tables.py       # regenerates tab_*.tex and numbers.tex
-latexmk -pdf qaoa_job_budget.tex
+cd analysis
+python make_figures.py
+python make_simulation_figures.py
+cd ../campaign
+python analyze_campaign.py qaoa_jobs_checkpoint_campaign_8assets_ibm_fez.json
+python analyze_metered_time.py qaoa_jobs_checkpoint_campaign_8assets_ibm_fez.json
+python make_campaign_figure.py
 ```
 
-To reproduce the data rather than the analysis, run the notebooks. You will need an IBM
-Quantum account with access to a Heron device; the free Open Plan is sufficient for the
-$n = 6$ and $n = 8$ runs.
+To reproduce the data, run the notebooks. Each has a `DRY_RUN` switch; start there. You will
+need an IBM Quantum account with access to a Heron device. The free Open Plan is sufficient
+for the $n = 6$ and $n = 8$ runs of stage 1.
 
 ---
-
-
 
 ## Licence
 
@@ -152,5 +170,7 @@ Data (`data/`) and figures: CC-BY-4.0.
 
 ## Acknowledgements
 
-Hardware access was provided under the IBM Quantum Open Plan promotion of March 2026
-(180 minutes of QPU time). The views expressed are the author's own.
+Stage 1 used the IBM Quantum Open Plan, including its promotional allocation of March 2026.
+Stage 2 used the Flex Plan. We acknowledge the use of IBM Quantum Credits for this work. The
+views expressed are those of the author, and do not reflect the official policy or position of
+IBM or the IBM Quantum team.

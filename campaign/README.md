@@ -1,4 +1,4 @@
-# Checkpoint campaign, depth test and simulation study
+# Stage 2: checkpoint campaign, depth test and simulation study
 
 | file | what it is |
 |---|---|
